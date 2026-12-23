@@ -47,6 +47,34 @@
 </tr>
 </table>
 
+<h3>AI & Machine Learning</h3>
+
+<table align="center">
+<tr>
+  <td align="center" width="100">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" width="42" height="42" alt="PyTorch"/><br><b>PyTorch</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" width="42" height="42" alt="TensorFlow"/><br><b>TensorFlow</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" width="42" height="42" alt="NumPy"/><br><b>NumPy</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://api.iconify.design/ri/openai-fill.svg?color=%238b949e" width="42" height="42" alt="OpenAI"/><br><b>OpenAI</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://cdn.simpleicons.org/anthropic/d97757" width="42" height="42" alt="Anthropic"/><br><b>Anthropic</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://cdn.simpleicons.org/modelcontextprotocol/8b949e" width="42" height="42" alt="MCP"/><br><b>MCP</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://api.iconify.design/lucide/bot.svg?color=%238b949e" width="42" height="42" alt="AI Agents"/><br><b>AI Agents</b>
+  </td>
+</tr>
+</table>
+
 <h3>Frontend & Creative Web</h3>
 
 <table align="center">
@@ -94,6 +122,12 @@
   <td align="center" width="100">
     <img src="https://cdn.simpleicons.org/gltf" width="42" height="42" alt="glTF / GLB"/><br><b>glTF / GLB</b>
   </td>
+  <td align="center" width="100">
+    <img src="https://cdn.simpleicons.org/unity/8b949e" width="42" height="42" alt="Unity"/><br><b>Unity</b>
+  </td>
+  <td align="center" width="100">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/godot/godot-original.svg" width="42" height="42" alt="Godot"/><br><b>Godot</b>
+  </td>
 </tr>
 </table>
 
@@ -124,34 +158,6 @@
   </td>
   <td align="center" width="100">
     <img src="https://api.iconify.design/lucide/plug.svg?color=%238b949e" width="42" height="42" alt="REST API"/><br><b>REST API</b>
-  </td>
-</tr>
-</table>
-
-<h3>AI & Machine Learning</h3>
-
-<table align="center">
-<tr>
-  <td align="center" width="100">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" width="42" height="42" alt="PyTorch"/><br><b>PyTorch</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" width="42" height="42" alt="TensorFlow"/><br><b>TensorFlow</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" width="42" height="42" alt="NumPy"/><br><b>NumPy</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://api.iconify.design/ri/openai-fill.svg?color=%238b949e" width="42" height="42" alt="OpenAI"/><br><b>OpenAI</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://cdn.simpleicons.org/anthropic/d97757" width="42" height="42" alt="Anthropic"/><br><b>Anthropic</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://cdn.simpleicons.org/modelcontextprotocol/8b949e" width="42" height="42" alt="MCP"/><br><b>MCP</b>
-  </td>
-  <td align="center" width="100">
-    <img src="https://api.iconify.design/lucide/bot.svg?color=%238b949e" width="42" height="42" alt="AI Agents"/><br><b>AI Agents</b>
   </td>
 </tr>
 </table>
