@@ -38,17 +38,17 @@ API = "https://api.github.com"
 TOKEN = os.environ.get("STATS_TOKEN") or os.environ.get("GITHUB_TOKEN")
 INCLUDE_PRIVATE = bool(os.environ.get("STATS_TOKEN"))
 
-# HELINITY design system
-BG = "#090820"
-WHITE = "#FFFFFF"
-LAVENDER = "#EADDEF"
-PURPLE = "#7030EF"
-MAGENTA = "#DB1FFF"
-SOFT = "#BA9BF8"
-VIOLET = "#A087FD"
+# HELINITY design system · Clouded Rose
+BG = "#0D2235"
+ICE = "#E5F5FF"
+PALE_ROSE = "#F5D1E0"
+BLUE = "#1980D5"
+ROSE = "#FF76A2"
+SKY = "#60B0F7"
+SOFT_BLUE = "#A8D9FB"
 # Ordered so that neighbouring donut segments stay easy to tell apart.
-STACK_COLORS = ["#7030EF", "#FDCBF2", "#0034FE", "#DB1FFF",
-                "#BA9BF8", "#776EFE", "#A087FD", "#2044FA"]
+STACK_COLORS = ["#1980D5", "#F5D1E0", "#E5F5FF", "#FF76A2",
+                "#60B0F7", "#DFA4BC", "#A8D9FB", "#14629F"]
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 
 
@@ -332,18 +332,18 @@ def card(width, height, label, body, extra_defs="", css=""):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">
   <defs>
     <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="{WHITE}"/>
-      <stop offset="0.45" stop-color="{LAVENDER}"/>
-      <stop offset="1" stop-color="{SOFT}"/>
+      <stop offset="0" stop-color="{ICE}"/>
+      <stop offset="0.45" stop-color="{PALE_ROSE}"/>
+      <stop offset="1" stop-color="{SKY}"/>
     </linearGradient>
     <radialGradient id="haze" cx="0.92" cy="0.05" r="0.8">
-      <stop offset="0" stop-color="{PURPLE}" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/>
+      <stop offset="0" stop-color="{BLUE}" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="{BLUE}" stop-opacity="0"/>
     </radialGradient>{extra_defs}
   </defs>
   <style>{BASE_CSS}{css}
   </style>
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="{BG}" stroke="{PURPLE}" stroke-opacity="0.28"/>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="{BG}" stroke="{BLUE}" stroke-opacity="0.28"/>
   <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#haze)"/>
   <g font-family="{FONT}">
 {body}
@@ -377,24 +377,24 @@ def stats_svg(rows, score):
         y = 82 + i * 29
         body += [
             f'    <g{anim("slide", 0.15 + 0.12 * i)}>',
-            f'      <path d="{ICONS[icon]}" transform="translate(26 {y - 12})" fill="{VIOLET}"/>',
-            f'      <text x="52" y="{y}" font-size="14" font-weight="600" fill="{LAVENDER}">{escape(label)}:</text>',
-            f'      <text x="236" y="{y}" font-size="14" font-weight="700" fill="{WHITE}">{escape(value)}</text>',
+            f'      <path d="{ICONS[icon]}" transform="translate(26 {y - 12})" fill="{SOFT_BLUE}"/>',
+            f'      <text x="52" y="{y}" font-size="14" font-weight="600" fill="{PALE_ROSE}">{escape(label)}:</text>',
+            f'      <text x="236" y="{y}" font-size="14" font-weight="700" fill="{ICE}">{escape(value)}</text>',
             '    </g>',
         ]
     cx, cy, r = 372, 128, 46
     circumference = 2 * math.pi * r
     rest = circumference * (1 - max(0.04, min(score, 1)))
     body += [
-        f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{PURPLE}" stroke-opacity="0.2" stroke-width="8"{anim("fade", 0.2)}/>',
+        f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{BLUE}" stroke-opacity="0.2" stroke-width="8"{anim("fade", 0.2)}/>',
         f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="8" stroke-linecap="round"'
         f' stroke-dasharray="{circumference:.1f}" stroke-dashoffset="{rest:.1f}" transform="rotate(-90 {cx} {cy})" class="rank"/>',
-        f'    <g{anim("pop", 0.3)}><path d="{ICONS["github"]}" transform="translate({cx - 20} {cy - 20}) scale(2.5)" fill="{LAVENDER}"/></g>',
+        f'    <g{anim("pop", 0.3)}><path d="{ICONS["github"]}" transform="translate({cx - 20} {cy - 20}) scale(2.5)" fill="{PALE_ROSE}"/></g>',
     ]
     ring = f"""
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{PURPLE}"/>
-      <stop offset="1" stop-color="{MAGENTA}"/>
+      <stop offset="0" stop-color="{BLUE}"/>
+      <stop offset="1" stop-color="{ROSE}"/>
     </linearGradient>"""
     css = f"""
     @keyframes rankFill {{ from {{ stroke-dashoffset: {circumference:.1f}; }} }}
@@ -406,7 +406,7 @@ def stack_svg(items):
     width, height = 374, 230
     body = [f'    <text x="26" y="42" font-size="18" font-weight="700" fill="url(#title)"{anim("fade", 0)}>Most Used Stack</text>']
     if not items:
-        body.append(f'    <text x="26" y="80" font-size="13" fill="{LAVENDER}">No data yet</text>')
+        body.append(f'    <text x="26" y="80" font-size="13" fill="{PALE_ROSE}">No data yet</text>')
         return card(width, height, "Most Used Stack", "\n".join(body))
 
     row_gap = 20
@@ -416,8 +416,8 @@ def stack_svg(items):
         body += [
             f'    <g{anim("slide", 0.15 + 0.1 * i)}>',
             f'      <circle cx="31" cy="{y - 4.5:.1f}" r="5" fill="{STACK_COLORS[i]}"/>',
-            f'      <text x="44" y="{y:.1f}" font-size="13" font-weight="600" fill="{LAVENDER}">{escape(tech)}'
-            f' <tspan fill="{SOFT}" font-weight="400">{pct:.1f}%</tspan></text>',
+            f'      <text x="44" y="{y:.1f}" font-size="13" font-weight="600" fill="{PALE_ROSE}">{escape(tech)}'
+            f' <tspan fill="{SKY}" font-weight="400">{pct:.1f}%</tspan></text>',
             '    </g>',
         ]
 
@@ -467,19 +467,19 @@ def streak_svg(total, since, current, longest, today):
     col = width / 3
     defs = f"""
     <linearGradient id="figure" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{LAVENDER}"/>
-      <stop offset="1" stop-color="{VIOLET}"/>
+      <stop offset="0" stop-color="{PALE_ROSE}"/>
+      <stop offset="1" stop-color="{SOFT_BLUE}"/>
     </linearGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{PURPLE}"/>
-      <stop offset="1" stop-color="{MAGENTA}"/>
+      <stop offset="0" stop-color="{BLUE}"/>
+      <stop offset="1" stop-color="{ROSE}"/>
     </linearGradient>"""
 
     def side(x, number, label, sub, delay):
         return [
             f'    <text x="{x:.1f}" y="92" text-anchor="middle" font-size="32" font-weight="700" fill="url(#figure)"{anim("fade", delay)}>{escape(number)}</text>',
-            f'    <text x="{x:.1f}" y="124" text-anchor="middle" font-size="14" font-weight="600" fill="{LAVENDER}"{anim("fade", delay + 0.1)}>{escape(label)}</text>',
-            f'    <text x="{x:.1f}" y="150" text-anchor="middle" font-size="12" fill="{LAVENDER}" fill-opacity="0.65"{anim("fade", delay + 0.2)}>{escape(sub)}</text>',
+            f'    <text x="{x:.1f}" y="124" text-anchor="middle" font-size="14" font-weight="600" fill="{PALE_ROSE}"{anim("fade", delay + 0.1)}>{escape(label)}</text>',
+            f'    <text x="{x:.1f}" y="150" text-anchor="middle" font-size="12" fill="{PALE_ROSE}" fill-opacity="0.65"{anim("fade", delay + 0.2)}>{escape(sub)}</text>',
         ]
 
     cx, cy, r = width / 2, 78, 40
@@ -487,17 +487,17 @@ def streak_svg(total, since, current, longest, today):
     since_text = f"{fmt_day(since, True)} - Present"
     body = side(col / 2, f"{total:,}", "Total Contributions", since_text, 0.3)
     body += [
-        f'    <line x1="{col:.1f}" y1="38" x2="{col:.1f}" y2="158" stroke="{SOFT}" stroke-opacity="0.22"{anim("fade", 0.2)}/>',
-        f'    <line x1="{2 * col:.1f}" y1="38" x2="{2 * col:.1f}" y2="158" stroke="{SOFT}" stroke-opacity="0.22"{anim("fade", 0.2)}/>',
+        f'    <line x1="{col:.1f}" y1="38" x2="{col:.1f}" y2="158" stroke="{SKY}" stroke-opacity="0.22"{anim("fade", 0.2)}/>',
+        f'    <line x1="{2 * col:.1f}" y1="38" x2="{2 * col:.1f}" y2="158" stroke="{SKY}" stroke-opacity="0.22"{anim("fade", 0.2)}/>',
         f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="5"'
         f' stroke-dasharray="{circumference:.1f}" transform="rotate(-90 {cx} {cy})" class="streak"/>',
         f'    <circle cx="{cx}" cy="{cy - r}" r="11" fill="{BG}"/>',
         # flame
         f'    <g{anim("pop", 1.1)}><path d="M{cx} {cy - r - 10}c3.2 3.6 7 6.6 7 11.2a7 7 0 0 1-14 0c0-2.6 1.2-4.4 2.8-5.9.2 1.8 1 3 2.3 3.6-.4-3.4.3-6.2 1.9-8.9Z"'
         f' fill="url(#ring)"/></g>',
-        f'    <text x="{cx}" y="{cy + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="{WHITE}"{anim("pop", 0.7)}>{current[0]}</text>',
-        f'    <text x="{cx}" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="{SOFT}"{anim("fade", 0.9)}>Current Streak</text>',
-        f'    <text x="{cx}" y="170" text-anchor="middle" font-size="12" fill="{LAVENDER}" fill-opacity="0.65"{anim("fade", 1.0)}>'
+        f'    <text x="{cx}" y="{cy + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="{ICE}"{anim("pop", 0.7)}>{current[0]}</text>',
+        f'    <text x="{cx}" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="{SKY}"{anim("fade", 0.9)}>Current Streak</text>',
+        f'    <text x="{cx}" y="170" text-anchor="middle" font-size="12" fill="{PALE_ROSE}" fill-opacity="0.65"{anim("fade", 1.0)}>'
         f'{escape(fmt_range(current[1], current[2], today))}</text>',
     ]
     body += side(col * 2.5, str(longest[0]), "Longest Streak", fmt_range(longest[1], longest[2], today), 1.2)
